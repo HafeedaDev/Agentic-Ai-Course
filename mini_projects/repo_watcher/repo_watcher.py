@@ -48,11 +48,7 @@ def get_repos():
         return []
     else:
         return response.json()
-        
-def save_snapshot(repo_list):
-    repo_data = [r.model_dump() for r in repo_list]
-    with open(SNAPSHOT_FILE, "w", encoding="utf-8")as f:
-        json.dump(repo_data, f, indent=2)
+
 
 def load_snapshot():
     if not os.path.exists(SNAPSHOT_FILE):
@@ -60,7 +56,6 @@ def load_snapshot():
     else:
         with open(SNAPSHOT_FILE, "r", encoding="utf-8")as f:
             return json.load(f)    
-
 
 def compare(old, repo_list):
     old_stars = {item['name']: item['stargazers_count'] for item in old}
@@ -73,6 +68,13 @@ def compare(old, repo_list):
             logger.info(f"⭐ {r.name}: {old_stars[r.name]} -> {r.stargazers_count}")
     
 
+def save_snapshot(repo_list):
+    repo_data = [r.model_dump() for r in repo_list]
+    with open(SNAPSHOT_FILE, "w", encoding="utf-8")as f:
+        json.dump(repo_data, f, indent=2)
+
+
+
 if __name__ == "__main__":
     old = load_snapshot()
     print("Old:", old)
@@ -80,7 +82,6 @@ if __name__ == "__main__":
     repos = get_repos()
     print("Total Repo:", len( repos))
     
-
     repo_list = []
     for repo in repos:
         r = Repo(**repo)
