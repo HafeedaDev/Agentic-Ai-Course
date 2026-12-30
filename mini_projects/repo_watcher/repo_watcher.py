@@ -1,3 +1,4 @@
+
 import os
 import requests
 from dotenv import load_dotenv
@@ -72,7 +73,6 @@ def save_snapshot(repo_list):
     repo_data = [r.model_dump() for r in repo_list]
     with open(SNAPSHOT_FILE, "w", encoding="utf-8")as f:
         json.dump(repo_data, f, indent=2)
-
 
 
 if __name__ == "__main__":
