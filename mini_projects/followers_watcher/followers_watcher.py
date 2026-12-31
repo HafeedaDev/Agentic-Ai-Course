@@ -36,9 +36,10 @@ def get_followers(username):
    token = os.getenv("GITHUB_TOKEN")
    if username is None:
         print("Username Not found in .env")
+        return []
    elif token is None:
         print("token Not found in .env")
-        return[]
+        return []
    
    url = f"https://api.github.com/users/{username}/followers"
    headers = {'Authorization' :f"Bearer {token}"}
@@ -63,8 +64,6 @@ def save_snapshot(names):
      with open(SNAPSHOT_FILE , "w", encoding="utf-8") as f:
           json.dump(names, f, indent=2)
 
-
-
 if __name__=="__main__":
      old = load_snapshot()
      print("old",old)
@@ -77,14 +76,14 @@ if __name__=="__main__":
     
      else:
           un,new= compare_snapshot(old,new_followers)
-          for r in new:
-            print("New follower:",r)
-            logger.info(f"New follower {r}")
-
           
           for r in un:
              print("Unfollow:",r)
              logger.info(f"Unfollow {r}")
+
+          for r in new:
+            print("New follower:",r)
+            logger.info(f"New follower {r}")
           
           save_snapshot(new_followers)
           print("Snapshot saved  ✅")
