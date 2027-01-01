@@ -5,7 +5,6 @@ import requests
 import json
 import logging
 
-
 SNAPSHOT_FILE = "mini_projects/followers_watcher/followers_snapshot.json"
 LOG_FILE = "mini_projects/followers_watcher/followers.log"
 
@@ -33,6 +32,10 @@ def load_snapshot():
                return []
 
 def get_followers(username):
+
+   all_followers = []
+   page = 1
+
    token = os.getenv("GITHUB_TOKEN")
    if username is None:
         print("Username Not found in .env")
@@ -43,18 +46,27 @@ def get_followers(username):
    
    url = f"https://api.github.com/users/{username}/followers"
    headers = {'Authorization' :f"Bearer {token}"}
-   params = {"per_page":5}
-
    try:
-        response = requests.get(url, headers=headers, params=params, timeout=10)
-        response.raise_for_status()
+
+        while True:
+               params = {"per_page":100 ,"page": page}
+               response = requests.get(url, headers=headers, params=params, timeout=10)
+               response.raise_for_status()
+               followers = response.json()
+           
+               if not followers:
+                    break
+
+               names = [item["login"] for item in followers]
+               all_followers.extend(names)
+               print(f"page {page}: {len(followers)} followers")
+               page+= 1
    except requests.RequestException as e:
-        print(f"Error {e}")
-        logger.error(f"Error {e}")
-        return[]
+     print(f"Error {e}")
+     logger.error(f"Error {e}")
+     return []
    else:
-       get_data = [item["login"] for item in response.json()]
-       return get_data
+     return all_followers
 
 def compare_snapshot(old,new):
     new_follower,old_follower = [name for name in new if name not in old],[name for name in old if name not in new]
@@ -67,7 +79,7 @@ def save_snapshot(names):
 if __name__=="__main__":
      old = load_snapshot()
      print("old",old)
-     new_followers = get_followers("octocat")
+     new_followers = get_followers("nertzy_illa_1234")
      print("followers:",new_followers)    
 
      if not new_followers:
