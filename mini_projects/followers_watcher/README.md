@@ -3,6 +3,8 @@
 
 This script compares a GitHub user's old and new follower lists and shows who is new and who unfollowed.
 
+It fetches all followers, page by page (100 per page), and keeps the old snapshot if the API call fails.
+
 ## Setup
 
 Run these from the repo root:
@@ -29,6 +31,7 @@ Example output:
 
 ```
 old ['andrew', 'willnorris', 'pfefferle', 'nertzy', 'noommi']
+page 1: 5 followers
 followers: ['andrew', 'willnorris', 'pfefferle', 'nertzy', 'nuomi']
 Unfollow: noommi
 New follower: nuomi

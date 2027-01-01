@@ -79,7 +79,7 @@ def save_snapshot(names):
 if __name__=="__main__":
      old = load_snapshot()
      print("old",old)
-     new_followers = get_followers("nertzy_illa_1234")
+     new_followers = get_followers("nertzy")
      print("followers:",new_followers)    
 
      if not new_followers:
